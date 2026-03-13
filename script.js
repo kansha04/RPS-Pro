@@ -72,6 +72,18 @@ const playGame = (userChoice) => {
 const displayResult = (result, userChoice, computerChoice) => {
   const resultElement = document.getElementById('result');
   resultElement.textContent = `${result} (You: ${userChoice}, Computer: ${computerChoice})`;
+  
+  // Remove previous classes
+  resultElement.classList.remove('win', 'loss', 'tie');
+  
+  // Add appropriate class to change color of result
+  if (result.includes('Won')) {
+    resultElement.classList.add('win');
+  } else if (result.includes('Lost')) {
+    resultElement.classList.add('loss');
+  } else {
+    resultElement.classList.add('tie');
+  }
 }
 
 const updateScore = (result) => {
@@ -89,34 +101,60 @@ const resetGame = () => {
   document.getElementById('player-score').textContent = '0';
   document.getElementById('computer-score').textContent = '0';
   document.getElementById('result').textContent = 'Choose an option';
+  document.getElementById('wins').textContent = '0';
+  document.getElementById('losses').textContent = '0';
+  document.getElementById('ties').textContent = '0';
+
+  ties = 0;
+  wins = 0;
+  losses = 0;
   playerMoveHistory = []; // Clear CPU learning when game resets
 }
 
 resetButton.addEventListener('click', resetGame);
-
+let ties = 0; // Track ties separately
+let wins = 0; // Track wins separately
+let losses = 0; // Track losses separately
 const determineWinner = (userChoice, computerChoice) => {
   if(userChoice === computerChoice) {
+    ties++;
+    document.querySelector('#ties').textContent = ties;
     return "It's a tie!";
   }
   if(userChoice === 'rock') {
     if(computerChoice === 'paper') {
+      losses++;
+      document.querySelector('#losses').textContent = losses;
       return 'You Lost!';
+
     } else {
+      wins++;
+      document.querySelector('#wins').textContent = wins;
       return 'You Won!';
+      
     }
   }
   if(userChoice === 'paper') {
     if(computerChoice === 'scissors') {
+      losses++;
+      document.querySelector('#losses').textContent = losses;
       return 'You Lost!';
     } else {
+      wins++;
+      document.querySelector('#wins').textContent = wins;
       return 'You Won!';
     }
   }
   if(userChoice === 'scissors') {
     if(computerChoice === 'rock') {
+      losses++;
+      document.querySelector('#losses').textContent = losses;
       return 'You Lost!';
+
     } else {
       return 'You Won!';
+      wins++;
+      document.querySelector('#wins').textContent = wins;
     }
   }
 };

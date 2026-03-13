@@ -19,9 +19,9 @@
         <div class="game-container">
             <h3>Score</h3>
             <div>
-                <span>Wins: <span id="wins">0</span></span>
-                <span>Losses: <span id="losses">0</span></span>
-                <span>Ties: <span id="ties">0</span></span>
+                <span class="wins">W: <span id="wins">0</span></span>
+                <span class="losses">L: <span id="losses">0</span></span>
+                <span class="ties">T: <span id="ties">0</span></span>
             </div>
             <div> You: <span id="player-score">0</span> - Computer: <span id="computer-score">0</span> </div>
             <div class="options">
@@ -30,8 +30,10 @@
                 <img src="images/scissors.png" alt="Scissors" id="scissors" class="option">
             </div>
             <div><p id="result">Choose an option</p></div>
-            <button id="reset-button">Reset Game</button>
+            <button id="reset-button" class="reset-btn">Reset Game</button>
         </div>
+    </section>     
+    <section>
         <div class="instructions-container">
             <h3>Instructions</h3>
             <p>Click on one of the three buttons to make your move. The computer will randomly select its move, and the winner will be determined based on the classic rules of Rock, Paper, Scissors:</p>
@@ -40,7 +42,7 @@
                 <li>Scissors beats Paper</li>
                 <li>Paper beats Rock</li>
             </ul>
-        </div>
+        </div>        
     </section>
 </body>
 </html>
